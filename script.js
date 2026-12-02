@@ -99,7 +99,7 @@ const checklistModules = [
       sampleText: "Sample amounts only: S$900 rent, S$150 other monthly costs, S$900 stated deposit, and S$100 move-in costs."
     },
     resources: [
-      { label: "HDB: check current public-housing information", url: "https://www.hdb.gov.sg/" },
+      { label: "HDB: search current public-housing rules", url: "https://www.google.com/search?q=site%3Ahdb.gov.sg+public+housing+rules+Singapore" },
       { label: "CEA: verify a property agent's registration", url: "https://eservices.cea.gov.sg/aceas/public-register/" },
       { label: "IRAS: stamp duty for renting a property", url: "https://www.iras.gov.sg/taxes/stamp-duty/for-property/renting-a-property" }
     ]
@@ -285,7 +285,7 @@ const checklistModules = [
       sampleText: "Sample: Plan A is S$190 and Plan B is S$240 for the first year, before any promo changes."
     },
     resources: [
-      { label: "IMDA: consumer information", url: "https://www.imda.gov.sg/" }
+      { label: "IMDA: search consumer information", url: "https://www.google.com/search?q=site%3Aimda.gov.sg+consumer+mobile+services+Singapore" }
     ]
   },
   {
@@ -705,6 +705,24 @@ checklistModules.push(
       intro: "Use figures from current HDB information or a family discussion. This does not check eligibility, approve a loan, or predict a flat price.",
       note: "A BTO purchase is a major future commitment. Do not enter account numbers or personal identifiers, and do not treat this estimate as loan or eligibility advice.",
       fields: [
+        { key: "eligibilityStage", type: "select", label: "What do you know about eligibility?", options: [
+          { value: "learning", label: "I'm learning for a future plan", guidance: "You do not need to apply now. Learn that HDB checks the applicants' age, citizenship, family situation, and housing history." },
+          { value: "household", label: "An adult in my household may apply", guidance: "Ask the adult to check HDB's current eligibility rules for their household. Do not guess or share identity numbers here." },
+          { value: "not-sure", label: "I'm not sure who would apply", guidance: "Start with HDB's eligibility page, then ask a trusted adult which household members would be involved.", completesStep: false }
+        ] },
+        { key: "homePriority", type: "select", label: "What would matter most when comparing homes?", options: [
+          { value: "commute", label: "Commute to work, school, or family", guidance: "Compare typical travel time and fare using the routes you would actually take." },
+          { value: "budget", label: "Price and monthly affordability", guidance: "Use current official estimates and include other bills, not only the loan instalment." },
+          { value: "size", label: "Flat size and household needs", guidance: "List who may live there and what space or accessibility needs matter." },
+          { value: "location", label: "Nearby shops and services", guidance: "Check how far everyday places such as groceries, clinics, and transport are." },
+          { value: "support", label: "Being near family or support", guidance: "Compare travel to the people who may be part of your household's support network." },
+          { value: "not-sure", label: "I'm not sure yet", guidance: "Talk through commute, costs, size, and support with the household before choosing.", completesStep: false }
+        ] },
+        { key: "priceSource", type: "select", label: "What price information have you found?", options: [
+          { value: "not-checked", label: "I haven't checked yet", guidance: "Use HDB's current information and note the date you checked it.", completesStep: false },
+          { value: "official", label: "I found current information on HDB's site", guidance: "Write down the project or estimate and when you checked it. Confirm any grants or loan assumptions separately." },
+          { value: "unofficial", label: "I only saw a post or old screenshot", guidance: "Treat it as unverified. Find the current HDB page before using any price in a plan.", completesStep: false }
+        ] },
         { key: "targetCash", label: "Estimated upfront amount to prepare (S$)", placeholder: "e.g. 30000" },
         { key: "currentSavings", label: "Savings set aside for this goal (S$)", placeholder: "e.g. 5000" },
         { key: "monthlySaving", label: "Possible monthly saving (S$)", placeholder: "e.g. 400" },
@@ -712,14 +730,14 @@ checklistModules.push(
         { key: "installment", label: "Estimated monthly loan instalment (S$)", placeholder: "e.g. 1200" },
         { key: "otherBills", label: "Other monthly housing bills (S$)", placeholder: "e.g. 350" }
       ],
-      fieldSteps: { targetCash: 3, currentSavings: 3, monthlySaving: 3, takeHome: 4, installment: 4, otherBills: 4 },
+      fieldSteps: { eligibilityStage: 0, homePriority: 1, priceSource: 2, targetCash: 3, currentSavings: 3, monthlySaving: 3, takeHome: 4, installment: 4, otherBills: 4 },
       sample: { targetCash: 30000, currentSavings: 5000, monthlySaving: 400, takeHome: 6000, installment: 1200, otherBills: 350 },
       sampleText: "Sample amounts only. Replace them with current official estimates and your family's real figures."
     },
     resources: [
-      { label: "HDB: flat eligibility", url: "https://www.hdb.gov.sg/residential/buying-a-flat/flat-eligibility" },
-      { label: "HDB: buying a flat", url: "https://www.hdb.gov.sg/residential/buying-a-flat" },
-      { label: "MoneySense: planning for housing", url: "https://www.moneysense.gov.sg/financial-planning/housing/" }
+      { label: "HDB: search current flat eligibility", url: "https://www.google.com/search?q=site%3Ahdb.gov.sg+flat+eligibility+BTO+Singapore" },
+      { label: "HDB: search buying a flat", url: "https://www.google.com/search?q=site%3Ahdb.gov.sg+buying+a+flat+application+Singapore" },
+      { label: "MoneySense: search current housing guidance", url: "https://www.google.com/search?q=site%3Amoneysense.gov.sg+housing+home+loan+planning+Singapore" }
     ]
   },
   {
@@ -751,18 +769,23 @@ checklistModules.push(
       intro: "Estimate a savings timeline for a future event. The tool does not recommend getting married or borrowing money.",
       note: "Use made-up figures if you are only learning. Keep essential bills and emergency savings separate; do not enter private names or account details.",
       fields: [
+        { key: "legalProcess", type: "select", label: "Which process are you learning about?", options: [
+          { value: "civil", label: "Civil marriage (ROM)", guidance: "Use the official Registry of Marriages (ROM) page to check current steps and requirements." },
+          { value: "muslim", label: "Muslim marriage (ROMM)", guidance: "Use the official Registry of Muslim Marriages (ROMM) page to check current steps and requirements." },
+          { value: "unsure", label: "I'm not sure yet", guidance: "Compare the official ROM and ROMM information with a trusted adult; you do not need to decide now.", completesStep: false }
+        ] },
         { key: "goalTotal", label: "Estimated total event budget (S$)", placeholder: "e.g. 8000" },
         { key: "savedAmount", label: "Amount already set aside (S$)", placeholder: "e.g. 1000" },
         { key: "monthlySave", label: "Possible amount to save each month (S$)", placeholder: "e.g. 200" }
       ],
-      fieldSteps: { goalTotal: 3, savedAmount: 3, monthlySave: 3 },
+      fieldSteps: { legalProcess: 2, goalTotal: 3, savedAmount: 3, monthlySave: 3 },
       sample: { goalTotal: 8000, savedAmount: 1000, monthlySave: 200 },
       sampleText: "Sample numbers show only the savings math. A low-cost or no-cost celebration is also a valid choice."
     },
     resources: [
       { label: "Registry of Marriages (ROM)", url: "https://www.marriage.gov.sg/" },
       { label: "ROMM: Muslim marriage information", url: "https://www.marriage.gov.sg/muslim-marriage/" },
-      { label: "MSF: family support services", url: "https://www.msf.gov.sg/what-we-do/break-the-silence" }
+      { label: "MSF: search family support services", url: "https://www.google.com/search?q=site%3Amsf.gov.sg+family+support+services+Singapore" }
     ]
   },
   {
@@ -794,13 +817,30 @@ checklistModules.push(
       intro: "Enter the quoted monthly premium and cover amount for each option. The tool compares figures only; it cannot judge policy quality or suitability.",
       note: "Policy exclusions, claim rules, premium changes, and your needs matter as much as price. Ask a trusted adult or qualified adviser to review the documents.",
       fields: [
+        { key: "riskType", type: "select", label: "What kind of cost or risk are you learning about?", options: [
+          { value: "health", label: "Hospital or medical bills", guidance: "Start with what the policy says about treatment, exclusions, deductibles, and claims." },
+          { value: "accident", label: "Accidents or injuries", guidance: "Check which events and activities are covered and what the claim limits are." },
+          { value: "travel", label: "Problems while travelling", guidance: "Check destination rules, medical cover, cancellations, and exclusions for activities." },
+          { value: "income", label: "Financial support for dependants", guidance: "Ask what event the policy covers, who may receive a benefit, and how long premiums are paid." },
+          { value: "belongings", label: "Damage to a home or belongings", guidance: "Check which belongings or events are covered, plus claim limits and excess amounts." },
+          { value: "unsure", label: "I'm not sure yet", guidance: "Use MoneySense's insurance guide to learn the main types before comparing products.", completesStep: false }
+        ] },
+        { key: "policyType", type: "select", label: "Which kind of policy are you looking at?", options: [
+          { value: "health", label: "Health or hospital", guidance: "Compare treatment coverage, exclusions, waiting periods, and out-of-pocket costs." },
+          { value: "life", label: "Life or financial protection", guidance: "Check what event is covered, who receives a benefit, and the premium schedule." },
+          { value: "accident", label: "Personal accident", guidance: "Check covered activities, injuries, claim limits, and exclusions." },
+          { value: "travel", label: "Travel", guidance: "Check where and when it applies, medical cover, cancellations, and activity exclusions." },
+          { value: "home", label: "Home or belongings", guidance: "Check the property or items covered, claim limits, excess, and exclusions." },
+          { value: "other", label: "Another type", guidance: "Find the product summary and write down what event the policy is meant to cover." },
+          { value: "unsure", label: "I don't know yet", guidance: "Check the product summary or ask for the policy type in writing before comparing.", completesStep: false }
+        ] },
         { key: "aPremium", label: "Option A monthly premium (S$)", placeholder: "e.g. 35" },
         { key: "aCover", label: "Option A stated cover amount (S$)", placeholder: "e.g. 100000" },
         { key: "bPremium", label: "Option B monthly premium (S$)", placeholder: "e.g. 42" },
         { key: "bCover", label: "Option B stated cover amount (S$)", placeholder: "e.g. 150000" },
         { key: "monthlyIncome", label: "Monthly take-home income for comparison (optional)", placeholder: "e.g. 2500" }
       ],
-      fieldSteps: { aPremium: 2, aCover: 2, bPremium: 2, bCover: 2, monthlyIncome: 3 },
+      fieldSteps: { riskType: 0, policyType: 1, aPremium: 2, aCover: 2, bPremium: 2, bCover: 2, monthlyIncome: 3 },
       sample: { aPremium: 35, aCover: 100000, bPremium: 42, bCover: 150000, monthlyIncome: 2500 },
       sampleText: "Sample quotes are invented examples. Real policies can have very different terms and exclusions."
     },
@@ -825,7 +865,7 @@ const scriptTemplates = [
     body: "Hi {{name}},\n\nI am staying at [room/unit and block]. I noticed {{issue}} at {{time}}. Could you let me know when it can be checked or repaired?\n\nI have kept clear of the affected area and can send a photo if helpful. Please let me know what I should do next.\n\nThank you,\n{{your name}}",
     tip: "For an HDB common area such as a corridor light or lift, contact the Town Council instead of trying to arrange a repair yourself. For a leak inside your rental, tell your landlord or property manager.",
     resources: [
-      { label: "HDB: public-housing information", url: "https://www.hdb.gov.sg/" }
+      { label: "HDB: search current public-housing information", url: "https://www.google.com/search?q=site%3Ahdb.gov.sg+public+housing+Singapore" }
     ]
   },
   {
@@ -1277,6 +1317,7 @@ const storageKey = "ready-set-life-checklist-progress";
 const toolInputStorageKey = "ready-set-life-tool-inputs";
 const scriptDraftStorageKey = "ready-set-life-script-drafts";
 const journeyPositionStorageKey = "ready-set-life-journey-position";
+const legacyJourneyChoiceStorageKey = "ready-set-life-journey-choices";
 const root = document.querySelector("#feature-content");
 const saveNote = document.querySelector("#save-note");
 let activeView = "checklists";
@@ -1454,21 +1495,23 @@ function selectedOptionForField(module, field, value) {
   return field.options.find((option) => option.value === value) || null;
 }
 
-function syncChecklistFromInputs(module, useStoredValues = false) {
+function syncChecklistFromInputs(module, useStoredValues = false, changedFieldKey = "", recalculateEmpty = false) {
   if (!module.tool) return;
   const checked = progressFor(module).slice();
   while (checked.length < module.steps.length) checked.push(false);
   let changed = false;
 
-  for (const field of module.tool.fields) {
-    const value = useStoredValues
-      ? toolInputs[module.id]?.[field.key]
-      : toolFieldInput(module, field.key)?.value;
-    const stepIndex = module.tool.fieldSteps?.[field.key];
-    if (!Number.isInteger(stepIndex) || value === undefined || String(value).trim() === "") continue;
-    const option = selectedOptionForField(module, field, value);
-    if (field.type === "select" && !option) continue;
-    const completesStep = field.type !== "select" || option.completesStep !== false;
+  const changedStep = module.tool.fieldSteps?.[changedFieldKey];
+  const mappedSteps = changedFieldKey
+    ? new Set([changedStep])
+    : new Set(Object.values(module.tool.fieldSteps || {}));
+  for (const stepIndex of mappedSteps) {
+    if (!Number.isInteger(stepIndex) || stepIndex < 0 || stepIndex >= module.steps.length) continue;
+    const fields = module.tool.fields.filter((field) => module.tool.fieldSteps?.[field.key] === stepIndex);
+    const hasSavedEntry = fields.some((field) => String(toolInputs[module.id]?.[field.key] ?? "").trim() !== "");
+    if (useStoredValues && !hasSavedEntry) continue;
+    if (!hasSavedEntry && !changedFieldKey && !recalculateEmpty) continue;
+    const completesStep = journeyFieldsAreComplete(module, stepIndex);
     if (checked[stepIndex] !== completesStep) {
       checked[stepIndex] = completesStep;
       changed = true;
@@ -1491,6 +1534,11 @@ function syncChecklistFromInputs(module, useStoredValues = false) {
 function updateChoiceGuidance(module) {
   if (!module.tool) return;
   const guidanceItems = [];
+  const selectedGuidance = [];
+  const currentStepCard = root.querySelector(".journey-step-card");
+  const currentStepIndex = currentStepCard?.dataset.currentModule === module.id
+    ? Number(currentStepCard.dataset.currentStep)
+    : -1;
   for (const field of module.tool.fields) {
     const input = toolFieldInput(module, field.key);
     const value = input?.value ?? toolInputs[module.id]?.[field.key];
@@ -1501,12 +1549,15 @@ function updateChoiceGuidance(module) {
     if (fieldGuidance) {
       fieldGuidance.textContent = guidance || (field.type === "select" ? "Choose an option to see a suggested next step." : "");
     }
-    if (option?.guidance) guidanceItems.push(`${field.label}: ${option.guidance}`);
+    if (option?.guidance && module.tool.fieldSteps?.[field.key] !== currentStepIndex) {
+      selectedGuidance.push(`${option.label}: ${option.guidance}`);
+    }
   }
 
   const collected = collectToolValues(module);
   const panel = toolPanel(module);
   if (panel && !collected.error && collected.entered.size > 0) {
+    guidanceItems.push(...selectedGuidance);
     const hasNumericEntry = module.tool.fields.some((field) =>
       field.type !== "text" && field.type !== "textarea" && field.type !== "select" && collected.entered.has(field.key)
     );
@@ -1540,21 +1591,42 @@ function renderStepFields(module, stepIndex) {
   if (!module.tool) return "";
   const fields = module.tool.fields.filter((field) => module.tool.fieldSteps?.[field.key] === stepIndex);
   if (fields.length === 0) return "";
-  return `<div class="step-fields">${fields.map((field) => renderToolField(module, field)).join("")}</div>`;
+  return `
+    <section class="journey-inputs">
+      <h4>Your choices and details</h4>
+      <p>Use the examples as a guide. Your answers update progress; any combined result appears near the end.</p>
+      <div class="step-fields">${fields.map((field) => renderToolField(module, field)).join("")}</div>
+    </section>
+  `;
+}
+
+function journeyFieldsAreComplete(module, stepIndex) {
+  const fields = module.tool?.fields.filter((field) => module.tool.fieldSteps?.[field.key] === stepIndex) || [];
+  return fields.every((field) => {
+    if (field.label.toLowerCase().includes("optional")) return true;
+    const raw = String(toolFieldInput(module, field.key)?.value ?? toolInputs[module.id]?.[field.key] ?? "").trim();
+    if (!raw) return false;
+    if (field.type !== "select") return true;
+    const option = selectedOptionForField(module, field, raw);
+    return Boolean(option && option.completesStep !== false);
+  });
 }
 
 function renderTool(module) {
   if (!module.tool) return "";
   const tool = module.tool;
+  const hasGuidedChoices = tool.fields.some((field) => field.type === "select");
   const emptyMessage = tool.type === "notes"
     ? "Add a note or try a sample to build your summary."
     : tool.type === "security"
       ? "Choose a status or try a sample to see your account-safety check."
-      : "Enter numbers or try the sample to see an estimate.";
+      : hasGuidedChoices
+        ? "Choose an option or add an amount to get a tailored result."
+        : "Enter numbers or try the sample to see an estimate.";
 
   return `
     <section class="support-tool" data-tool-panel="${module.id}" aria-labelledby="tool-heading-${module.id}">
-      <p class="module-category">YOUR SUMMARY</p>
+      <p class="module-category">YOUR RESULT</p>
       <h3 id="tool-heading-${module.id}">${tool.title}</h3>
       <p class="tool-intro">${tool.intro}</p>
       <div class="tool-actions">
@@ -1564,11 +1636,14 @@ function renderTool(module) {
       <p class="tool-sample">${tool.sampleText}</p>
       <div class="tool-result" aria-live="polite" aria-atomic="true">
         <p class="tool-result-title" data-tool-headline>${emptyMessage}</p>
-        <ul data-tool-breakdown></ul>
         <section class="next-steps" data-next-steps hidden>
           <h4>What to do next</h4>
           <ul data-next-step-list></ul>
         </section>
+        <details data-tool-details hidden>
+          <summary>Show the amounts and entries</summary>
+          <ul data-tool-breakdown></ul>
+        </details>
         <p class="tool-result-note" data-tool-note></p>
       </div>
       <p class="tool-note">${tool.note}</p>
@@ -1942,6 +2017,7 @@ function updateToolResult(module) {
   const panel = toolPanel(module);
   const headline = panel?.querySelector("[data-tool-headline]");
   const breakdown = panel?.querySelector("[data-tool-breakdown]");
+  const breakdownDetails = panel?.querySelector("[data-tool-details]");
   const note = panel?.querySelector("[data-tool-note]");
   if (!headline || !breakdown || !note) return;
 
@@ -1949,6 +2025,7 @@ function updateToolResult(module) {
   if (result.error) {
     headline.textContent = "Check one of the numbers you entered.";
     breakdown.replaceChildren();
+    breakdownDetails.hidden = true;
     note.textContent = result.error;
     return;
   }
@@ -1958,37 +2035,45 @@ function updateToolResult(module) {
       ? "Add a note or try a sample to build your summary."
       : module.tool.type === "security"
         ? "Choose a status or try a sample to see your account-safety check."
-        : "Enter numbers or try the sample to see an estimate.";
+        : module.tool.fields.some((field) => field.type === "select")
+          ? "Choose an option or add an amount to get a tailored result."
+          : "Enter numbers or try the sample to see an estimate.";
     breakdown.replaceChildren();
+    breakdownDetails.hidden = true;
     note.textContent = "";
     return;
   }
 
   const enteredDetails = module.tool.fields
     .filter((field) => result.entered.has(field.key))
-    .map((field) => `${field.label}: ${result.values[field.key]}`);
+    .map((field) => {
+      const option = selectedOptionForField(module, field, result.values[field.key]);
+      return `${field.label}: ${option?.label || result.values[field.key]}`;
+    });
   const isSummaryOnly = module.tool.type === "notes" || module.tool.type === "security";
   const hasNumericEntries = module.tool.fields.some((field) =>
     !["text", "textarea", "select"].includes(field.type) && result.entered.has(field.key)
   );
   if (!isSummaryOnly && !hasNumericEntries) {
-    headline.textContent = "Add numbers or try the sample to see an estimate.";
+    headline.textContent = "Your answers are saved. Add the requested amounts to see a calculation.";
     breakdown.replaceChildren(...enteredDetails.map((detail) => {
       const item = document.createElement("li");
       item.textContent = `Entered · ${detail}`;
       return item;
     }));
-    note.textContent = "Your text entries are saved here. A cost estimate appears after you enter at least one number.";
+    breakdownDetails.hidden = false;
+    note.textContent = "Use the official sources or household records in this guide for figures; leave an amount blank if you do not know it yet.";
     return;
   }
 
   const calculation = calculateTool(module, result.values, result.entered);
   headline.textContent = calculation.headline;
-  breakdown.replaceChildren(...[...calculation.details, ...enteredDetails.map((detail) => `Entered · ${detail}`)].map((detail) => {
+  breakdown.replaceChildren(...calculation.details.map((detail) => {
     const item = document.createElement("li");
     item.textContent = detail;
     return item;
   }));
+  breakdownDetails.hidden = calculation.details.length === 0;
   note.textContent = calculation.note;
 }
 
@@ -2136,11 +2221,19 @@ function findStepInstructions(step, hub) {
 }
 
 function renderStepSearch(module, hub, step) {
-  const domains = [...new Set((module.resources || [])
-    .map((resource) => resource.url.match(/^https?:\/\/([^/]+)/)?.[1]?.replace(/^www\./, ""))
-    .filter(Boolean))];
-  const siteFilter = domains.length
-    ? `(${domains.map((domain) => `site:${domain}`).join(" OR ")})`
+  const domains = new Set();
+  for (const resource of module.resources || []) {
+    const url = new URL(resource.url);
+    if (url.hostname.endsWith("google.com")) {
+      for (const match of url.searchParams.get("q")?.matchAll(/site:([a-z0-9.-]+)/gi) || []) {
+        domains.add(match[1]);
+      }
+    } else {
+      domains.add(url.hostname.replace(/^www\./, ""));
+    }
+  }
+  const siteFilter = domains.size
+    ? `(${[...domains].map((domain) => `site:${domain}`).join(" OR ")})`
     : "site:gov.sg";
   const query = `${siteFilter} "${hub.title}" "${module.title}" "${step.title}" Singapore`;
   const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
@@ -2217,17 +2310,14 @@ function renderJourneyStep(hub) {
   if (!step) return "";
   syncChecklistFromInputs(step.module, true);
   const checked = Boolean(progressFor(step.module)[step.stepIndex]);
-  const hasUnresolvedField = journeyStepHasUnresolvedFields(step);
+  const canMarkDone = journeyFieldsAreComplete(step.module, step.stepIndex);
   const attachment = journeyAttachments[step.module.id]?.[step.stepIndex] || {};
   const template = attachment.scriptId && scriptTemplates.find((item) => item.id === attachment.scriptId);
   const scenario = attachment.scenarioId && decisionScenarios.find((item) => item.id === attachment.scenarioId);
   const isLastGuideStep = step.stepIndex === step.module.steps.length - 1;
-  const links = step.module.resources?.length
-    ? renderResourceLinks(step.module.resources)
-    : "";
+  const links = step.module.resources?.length ? renderResourceLinks(step.module.resources) : "";
   const percent = Math.round(((index + 1) / steps.length) * 100);
-  const buttonLabel = index === steps.length - 1 ? "Finish this guide" : "I've done this — continue";
-  const choiceNotice = `<p class="journey-hold-note" data-journey-hold-note ${hasUnresolvedField ? "" : "hidden"}>Finish the needed entries or choose a clear option before marking this step done. If you cannot, use the links or ask a trusted adult, then continue without checking it off.</p>`;
+  const completionNote = `<p class="journey-hold-note" data-journey-hold-note ${canMarkDone ? "hidden" : ""}>This step will stay unchecked until you finish its required entries. You can continue now and come back later.</p>`;
   const scriptMarkup = template ? renderJourneyScript(template) : "";
   const decisionMarkup = scenario
     ? activeScenarioId === scenario.id
@@ -2241,56 +2331,62 @@ function renderJourneyStep(hub) {
       <div class="progress-track" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${index + 1}">
         <div class="progress-fill" style="width: ${percent}%"></div>
       </div>
-      <p data-journey-checklist-count>Checklist progress: ${hubProgress(hub).done} of ${hubProgress(hub).total} marked done</p>
+      <p data-journey-checklist-count>${journeyChecklistSummary(hub)}</p>
     </section>
     <article class="content-card journey-step-card" data-current-module="${step.module.id}" data-current-step="${step.stepIndex}">
-      <div class="journey-step-meta"><span>${escapeHtml(step.guideTitle)}</span><span>${step.stepIndex + 1} of ${step.module.steps.length}</span></div>
+      <div class="journey-step-meta"><span>${escapeHtml(step.guideTitle)}</span></div>
       <p class="journey-instruction-label">DO THIS NOW</p>
       <h3>${escapeHtml(step.title)}</h3>
       <p class="journey-instruction">${escapeHtml(step.explanation)}</p>
       <div class="journey-example"><strong>Example</strong><p>${escapeHtml(step.module.examples[step.stepIndex])}</p></div>
       <section class="journey-find-box">
-        <h4>How to find what you need</h4>
+        <h4>Where to check</h4>
         <p>${escapeHtml(findStepInstructions(step, hub))}</p>
-        ${renderStepSearch(step.module, hub, step)}
       </section>
       ${renderStepFields(step.module, step.stepIndex)}
       <section class="next-steps journey-next-steps" data-step-next-module="${step.module.id}" hidden>
         <h4>Based on your answers</h4>
         <ul data-step-next-list="${step.module.id}"></ul>
       </section>
-      ${links}
+      <details class="journey-resource-details">
+        <summary>Official links and focused search</summary>
+        ${links}
+        ${renderStepSearch(step.module, hub, step)}
+      </details>
       ${scriptMarkup}
       ${decisionMarkup}
       ${showSummary ? renderTool(step.module) : ""}
-      ${choiceNotice}
+      ${completionNote}
       <div class="journey-step-actions">
         <button class="secondary-button" type="button" data-journey-previous ${index === 0 ? "disabled" : ""}>← Previous</button>
-        <span class="journey-done-state" data-journey-done>${checked ? "Step marked done" : "Not marked done yet"}</span>
-        <button class="primary-button" type="button" data-journey-next ${hasUnresolvedField ? "disabled" : ""}>${hasUnresolvedField ? "Finish this step first" : buttonLabel}</button>
+        <span class="journey-done-state" data-journey-done>${checked ? "Done" : canMarkDone ? "Ready to mark done" : "Not done yet"}</span>
+        <button class="primary-button" type="button" data-journey-next>${canMarkDone ? index === steps.length - 1 ? "Mark done & finish" : "Mark done & continue" : index === steps.length - 1 ? "Finish this guide" : "Continue to next step"}</button>
       </div>
-      <button class="quiet-button journey-skip" type="button" data-journey-skip>${index < steps.length - 1 ? "Continue without marking this step done" : "Return to the hub without marking this step done"}</button>
     </article>
   `;
 }
 
 function journeyStepHasUnresolvedFields(step) {
-  const mappedFields = step.module.tool.fields.filter((field) => step.module.tool.fieldSteps?.[field.key] === step.stepIndex);
-  return mappedFields.some((field) => {
-    const value = toolInputs[step.module.id]?.[field.key];
-    if (field.label.toLowerCase().includes("optional")) return false;
-    if (value === undefined || String(value).trim() === "") return true;
-    if (field.type !== "select") return false;
-    const option = selectedOptionForField(step.module, field, value);
-    return !option || option.completesStep === false;
-  });
+  return !journeyFieldsAreComplete(step.module, step.stepIndex);
+}
+
+function journeyChecklistSummary(hub) {
+  const { modules, done, total } = hubProgress(hub);
+  if (done === total) return "All checklist actions are complete. You can review any step.";
+  for (const module of modules) {
+    const nextIndex = module.steps.findIndex((_, index) => !progressFor(module)[index]);
+    if (nextIndex >= 0) {
+      return `Next checklist action: ${module.steps[nextIndex][0]}${modules.length > 1 ? ` · ${module.title}` : ""}`;
+    }
+  }
+  return "Your checklist progress is saved on this device.";
 }
 
 function renderJourney(hub) {
   const body = `
     <div class="journey-heading">
       <div><p class="module-category">YOUR STEP-BY-STEP GUIDE</p><h3>Follow the process</h3></div>
-      <p>One step at a time. Your answers and place in the guide save on this device.</p>
+      <p>Use the examples, choices, and tools shown for each step. You can move on and return later.</p>
     </div>
     ${renderJourneyStep(hub)}
   `;
@@ -2304,7 +2400,7 @@ function renderJourney(hub) {
 
 function advanceJourney(hub, markDone) {
   const { steps, index, step } = currentJourneyStep(hub);
-  if (markDone && step) {
+  if (markDone && step && journeyFieldsAreComplete(step.module, step.stepIndex)) {
     const checked = progressFor(step.module).slice();
     while (checked.length < step.module.steps.length) checked.push(false);
     checked[step.stepIndex] = true;
@@ -2351,13 +2447,29 @@ function renderHubOverview(hub) {
   const milestones = hub.milestones.map((item, index) => `
     <li><span>${index + 1}</span><div><strong>${escapeHtml(item)}</strong></div></li>
   `).join("");
-  const guideNames = modules.map((module) => `<li>${escapeHtml(module.title)}</li>`).join("");
+  const guideNames = modules.map((module) => {
+    const progress = progressFor(module);
+    const completed = progress.filter(Boolean).length;
+    const nextIndex = module.steps.findIndex((_, index) => !progress[index]);
+    const nextStep = nextIndex >= 0 ? module.steps[nextIndex][0] : "All steps complete — ready to review.";
+    const attached = Object.values(journeyAttachments[module.id] || {});
+    const available = [
+      module.tool?.title ? `Tool: ${module.tool.title}` : "",
+      ...attached.map((item) => {
+        const script = item.scriptId && scriptTemplates.find((entry) => entry.id === item.scriptId);
+        const scenario = item.scenarioId && decisionScenarios.find((entry) => entry.id === item.scenarioId);
+        return [script && `Message: ${script.title}`, scenario && `Decision guide: ${scenario.title}`].filter(Boolean).join(" · ");
+      })
+    ].filter(Boolean);
+    const status = nextIndex < 0 ? "Complete" : completed ? `${completed} done` : "Not started";
+    return `<li><strong>${escapeHtml(module.title)}</strong><span>${escapeHtml(status)}</span><small>${nextIndex < 0 ? escapeHtml(nextStep) : `Up next: ${escapeHtml(nextStep)}`}</small><small class="hub-guide-tools">${escapeHtml(available.join(" · "))}</small></li>`;
+  }).join("");
   const resources = modules.flatMap((module) => module.resources || []);
   const uniqueResources = [...new Map(resources.map((resource) => [resource.url, resource])).values()];
   return `
     <article class="hub-overview-card">
       <p class="module-category">YOUR PROGRESS</p>
-      <div class="hub-progress-heading"><strong>${done} of ${total} checklist steps complete</strong><span>${percent}%</span></div>
+      <div class="hub-progress-heading"><strong>${done === total ? "All checklist actions are complete" : "Your next steps are ready"}</strong><span>${percent}% complete</span></div>
       <div class="progress-track" role="progressbar" aria-label="${escapeHtml(hub.title)} overall progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}">
         <div class="progress-fill" style="width: ${percent}%"></div>
       </div>
@@ -2373,11 +2485,14 @@ function renderHubOverview(hub) {
         <ol class="hub-milestone-list">${milestones}</ol>
       </div>
       <div>
-        <h3>Guides inside this hub</h3>
+        <h3>What you can do in this hub</h3>
         <ul class="hub-guide-list">${guideNames}</ul>
       </div>
     </section>
-    ${renderResourceLinks(uniqueResources)}
+    <details class="journey-resource-details hub-resource-details">
+      <summary>Official Singapore resources</summary>
+      ${renderResourceLinks(uniqueResources)}
+    </details>
   `;
 }
 
@@ -2467,7 +2582,7 @@ function renderChecklistCards() {
 }
 
 function renderChecklistDetail(module) {
-  syncChecklistFromInputs(module, true);
+  syncChecklistFromInputs(module);
   const checked = progressFor(module);
   const done = checked.filter(Boolean).length;
   const percent = Math.round((done / module.steps.length) * 100);
@@ -2739,9 +2854,8 @@ function updateChecklistProgress(module) {
 function updateJourneyProgress() {
   const hub = hubFor(activeHubId);
   if (!hub || activeHubPane !== "journey") return;
-  const { done, total } = hubProgress(hub);
   const progressText = root.querySelector("[data-journey-checklist-count]");
-  if (progressText) progressText.textContent = `Checklist progress: ${done} of ${total} marked done`;
+  if (progressText) progressText.textContent = journeyChecklistSummary(hub);
   const card = root.querySelector(".journey-step-card");
   if (!card) return;
   const module = checklistModules.find((item) => item.id === card.dataset.currentModule);
@@ -2749,19 +2863,17 @@ function updateJourneyProgress() {
   if (!module) return;
   const { steps, index, step } = currentJourneyStep(hub);
   const isDone = Boolean(progressFor(module)[stepIndex]);
-  const doneState = root.querySelector("[data-journey-done]");
-  if (doneState) doneState.textContent = isDone ? "Step marked done" : "Not marked done yet";
   const hasUnresolvedField = step ? journeyStepHasUnresolvedFields(step) : false;
+  const doneState = root.querySelector("[data-journey-done]");
+  if (doneState) doneState.textContent = isDone ? "Done" : hasUnresolvedField ? "Not done yet" : "Ready to mark done";
   const holdNote = root.querySelector("[data-journey-hold-note]");
   if (holdNote) holdNote.hidden = !hasUnresolvedField;
   const nextButton = root.querySelector("[data-journey-next]");
   if (nextButton) {
-    nextButton.disabled = hasUnresolvedField;
+    nextButton.disabled = false;
     nextButton.textContent = hasUnresolvedField
-      ? "Finish this step first"
-      : index === steps.length - 1
-        ? "Finish this guide"
-        : "I've done this — continue";
+      ? index === steps.length - 1 ? "Finish this guide" : "Continue without marking done"
+      : index === steps.length - 1 ? "Mark done & finish" : "Mark done & continue";
   }
 }
 
@@ -2821,7 +2933,8 @@ root.addEventListener("click", async (event) => {
     const module = checklistModules.find((item) => item.id === moduleId);
     if (!module || !module.tool) return;
     if (target.dataset.toolSample) {
-      toolInputs[module.id] = { ...(toolInputs[module.id] || {}), ...Object.fromEntries(module.tool.fields.map((field) => [field.key, String(module.tool.sample[field.key] ?? "")])) };
+      const sampleValues = Object.entries(module.tool.sample || {}).map(([key, value]) => [key, String(value)]);
+      toolInputs[module.id] = { ...(toolInputs[module.id] || {}), ...Object.fromEntries(sampleValues) };
     } else {
       toolInputs[module.id] = {};
     }
@@ -2830,7 +2943,7 @@ root.addEventListener("click", async (event) => {
       if (input) input.value = toolInputs[module.id]?.[field.key] || "";
     }
     saveToolInputs(module);
-    syncChecklistFromInputs(module, true);
+    syncChecklistFromInputs(module, false, "", true);
     updateToolResult(module);
     updateChoiceGuidance(module);
     if (activeHubId && activeHubPane === "journey") renderJourney(hubFor(activeHubId));
@@ -2888,9 +3001,9 @@ root.addEventListener("click", async (event) => {
       saveJourneyPosition(hub, index - 1);
       renderJourney(hub);
     }
-  } else if (target.hasAttribute("data-journey-next") || target.hasAttribute("data-journey-skip")) {
+  } else if (target.hasAttribute("data-journey-next")) {
     const hub = hubFor(activeHubId);
-    if (hub) advanceJourney(hub, target.hasAttribute("data-journey-next"));
+    if (hub) advanceJourney(hub, true);
   } else if (target.dataset.scenarioId) {
     const scenario = decisionScenarios.find((item) => item.id === target.dataset.scenarioId);
     activeScenarioId = scenario.id;
@@ -2929,7 +3042,7 @@ root.addEventListener("input", (event) => {
     const module = checklistModules.find((item) => item.id === input.dataset.toolModule);
     if (!module || !module.tool) return;
     saveToolInputs(module);
-    syncChecklistFromInputs(module);
+    syncChecklistFromInputs(module, false, input.dataset.toolField);
     updateToolResult(module);
     updateChoiceGuidance(module);
     updateJourneyProgress();
@@ -2946,11 +3059,12 @@ root.addEventListener("change", (event) => {
   const select = event.target.closest("select[data-tool-field]");
   if (select) {
     const module = checklistModules.find((item) => item.id === select.dataset.toolModule);
-    if (module) syncChecklistFromInputs(module);
+    if (module) syncChecklistFromInputs(module, false, select.dataset.toolField);
     if (module) {
       saveToolInputs(module);
       updateToolResult(module);
       updateChoiceGuidance(module);
+      updateJourneyProgress();
     }
     return;
   }
@@ -2970,6 +3084,41 @@ root.addEventListener("change", (event) => {
 document.querySelector(".feature-nav").addEventListener("click", (event) => {
   const tab = event.target.closest(".nav-tab");
   if (tab) setActiveView(tab.dataset.view);
+});
+
+document.querySelector("#clear-saved-data").addEventListener("click", () => {
+  if (!window.confirm("Clear all Ready Set Life progress, entries, message drafts, and saved guide positions from this device? This cannot be undone.")) {
+    return;
+  }
+
+  const keys = [storageKey, toolInputStorageKey, scriptDraftStorageKey, journeyPositionStorageKey, legacyJourneyChoiceStorageKey];
+  const failedKeys = [];
+  for (const key of keys) {
+    try {
+      localStorage.removeItem(key);
+    } catch (error) {
+      failedKeys.push(key);
+      console.error(`Could not remove saved data (${key}):`, error);
+    }
+  }
+
+  checklistProgress = {};
+  toolInputs = {};
+  scriptDrafts = {};
+  journeyPositions = {};
+  activeHubId = null;
+  activeHubPane = "overview";
+  openModuleId = null;
+  activeScenarioId = null;
+  currentDecisionNode = null;
+  decisionHistory = [];
+
+  if (failedKeys.length) {
+    setSaveMessage("Some saved data could not be cleared. Check this browser's storage settings and try again.", true);
+  } else {
+    setSaveMessage("All Ready Set Life progress, entries, drafts, and guide positions have been cleared from this device.");
+  }
+  renderActiveView();
 });
 
 renderActiveView();

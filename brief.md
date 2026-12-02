@@ -25,7 +25,7 @@ Teenagers need to learn about adulting milestones because schools never taught t
 - Must 3: Walk users through urgent or confusing situations using yes/no question flows on an action card teaching them what to do like a flowchart.
   - Done when: I can answer prompts about a situation and I see clear action cards telling me what to do.
 - Must 4: Guide users through a complete milestone process one step at a time. Tell them what to do, where to find the information, and provide relevant official Singapore links or focused searches; place related checklists, tools, editable scripts, and yes/no decision guides within the same process.
-  - Done when: I can open a milestone such as First Job, Buying a BTO, Marriage, or Insurance; follow clear instructions and examples; use the relevant tool, script, or decision guide without leaving the process; and resume with my progress and entries saved on this device.
+  - Done when: I can open a milestone such as First Job, Buying a BTO, Marriage, or Insurance; follow clear instructions and examples; choose from relevant options or enter details; continue without getting stuck, while unfinished steps stay unchecked; use the relevant tool, script, or decision guide without leaving the process; resume with progress and entries saved on this device; and clear all app data from this device when I choose.
 
 ## Later: do not build
 

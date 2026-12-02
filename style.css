@@ -169,11 +169,29 @@ h1 span {
   line-height: 1;
 }
 
+.save-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px 13px;
+}
+
 .save-note {
   min-height: 24px;
-  margin: 0 4px 13px;
+  margin: 0;
   color: var(--muted);
   font-size: 12px;
+}
+
+.clear-data-button {
+  flex: 0 0 auto;
+  color: #8a3434;
+  font-size: 12px;
+}
+
+.clear-data-button:hover {
+  color: #6f2222;
 }
 
 .save-note.is-error {
@@ -470,6 +488,7 @@ h1 span {
 }
 
 .journey-find-box h4,
+.journey-inputs h4,
 .journey-support-card h4,
 .journey-decision-result h4 {
   margin: 0 0 6px;
@@ -493,6 +512,51 @@ h1 span {
   font-size: 12px;
   font-weight: 700;
   text-underline-offset: 3px;
+}
+
+.journey-inputs {
+  margin: 16px 0;
+  padding: 15px;
+  border: 1px solid #dce8dc;
+  border-radius: 11px;
+  background: #f8faf6;
+}
+
+.journey-inputs > p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.journey-inputs .step-fields {
+  padding-left: 0;
+}
+
+.journey-resource-details {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid #dce8dc;
+  border-radius: 10px;
+  background: #fbfcfa;
+}
+
+.journey-resource-details summary {
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.journey-resource-details[open] summary {
+  margin-bottom: 10px;
+}
+
+.journey-resource-details .resource-links {
+  margin: 0;
+}
+
+.hub-resource-details {
+  margin-top: 20px;
 }
 
 .journey-support-card {
@@ -641,11 +705,35 @@ h1 span {
 }
 
 .hub-guide-list li {
-  padding: 9px 11px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 10px;
+  padding: 11px;
   border-radius: 8px;
   background: #f4f7f3;
   color: #43564e;
   font-size: 12px;
+}
+
+.hub-guide-list li > strong {
+  font-size: 13px;
+}
+
+.hub-guide-list li > span {
+  color: var(--green-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hub-guide-list li > small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.hub-guide-list li > .hub-guide-tools {
+  color: #43564e;
 }
 
 .hub-pane > .section-heading {
@@ -1061,6 +1149,21 @@ h1 span {
   font-size: 12px;
 }
 
+.tool-result details {
+  margin-top: 10px;
+}
+
+.tool-result details summary {
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tool-result details[open] summary {
+  margin-bottom: 8px;
+}
+
 .next-steps {
   margin-top: 12px;
   padding: 11px 12px;
@@ -1437,6 +1540,16 @@ a:focus-visible {
     gap: 3px;
     padding: 4px;
     border-radius: 13px;
+  }
+
+  .save-controls {
+    align-items: flex-start;
+  }
+
+  .clear-data-button {
+    min-height: 36px;
+    padding: 6px;
+    font-size: 11px;
   }
 
   .nav-tab {
